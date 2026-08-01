@@ -1,0 +1,57 @@
+# Relevance vocabulary. Drives the score that decides whether a discovered
+# paper is worth expanding, so it is the main lever on crawl size and shape.
+#
+# Three lists:
+#   strong   - a hit is good evidence the paper is in scope
+#   medium   - supporting signal; several together matter, one alone does not
+#   negative - a hit is evidence the paper is NOT in scope, and subtracts
+#
+# The negative list is the one people skip and then regret. Without it, a crawl
+# on almost any ML topic drifts into generic architecture and optimization work
+# within two levels, because those papers are cited by everything.
+#
+# Practical tuning loop: run with --max-papers-total 50, read
+# data/papers.csv, and move terms between lists until the top and bottom of the
+# ranking both look right. Terms are matched case-insensitively as substrings,
+# so prefer distinctive multi-word phrases over single generic words.
+#
+# Replace all of this with your own area's vocabulary.
+
+strong:
+  - parameter-efficient fine-tuning
+  - parameter efficient
+  - low-rank adaptation
+  - lora
+  - adapter module
+  - adapter tuning
+  - prefix tuning
+  - prompt tuning
+  - p-tuning
+  - soft prompt
+  - quantized fine-tuning
+  - qlora
+  - peft
+
+medium:
+  - fine-tuning
+  - transfer learning
+  - large language model
+  - instruction tuning
+  - low-rank
+  - quantization
+  - memory efficient
+  - trainable parameters
+  - downstream task
+  - catastrophic forgetting
+
+negative:
+  - protein folding
+  - drug discovery
+  - medical imaging
+  - autonomous driving
+  - recommender system
+  - federated learning
+  - graph neural network
+  - reinforcement learning from human feedback
+  - speech recognition
+  - object detection

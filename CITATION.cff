@@ -1,0 +1,32 @@
+# Lets GitHub render a "Cite this repository" button.
+#
+# The author is recorded as a GitHub handle. If you want the tool citable under
+# your legal name, replace the entry with:
+#   - given-names: "Given"
+#     family-names: "Family"
+#     orcid: "https://orcid.org/0000-0000-0000-0000"
+# Delete this file if you would rather not be cited at all.
+cff-version: 1.2.0
+title: "bfs-related-work-skill: auditable related-work corpora from citation-graph crawling"
+message: "If you use this tool in a paper, please cite it."
+type: software
+authors:
+  - name: "dieKarotte"
+repository-code: "https://github.com/dieKarotte/bfs-related-work-skill"
+url: "https://github.com/dieKarotte/bfs-related-work-skill"
+license: MIT
+version: "1.0.0"
+keywords:
+  - literature review
+  - citation graph
+  - survey
+  - bibliometrics
+  - arxiv
+  - research tooling
+abstract: >-
+  A breadth-first citation-graph crawler that builds auditable related-work
+  corpora from arXiv LaTeX sources. Starting from seed papers, it resolves and
+  scores citations, records a reason for every inclusion and exclusion, verifies
+  all metadata against the arXiv API, and emits a bibliography plus a
+  consistency gate for manuscripts. The goal is to make literature coverage
+  something a reader can audit rather than trust.

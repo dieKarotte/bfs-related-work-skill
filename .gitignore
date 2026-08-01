@@ -1,0 +1,108 @@
+# =============================================================================
+# Research output. None of this belongs in the tool's repository.
+#
+# The rule is deny-by-default for anything the pipeline produces: a crawl
+# workspace contains the corpus, cached full texts of other people's papers,
+# and configs that state exactly what you are researching. A single accidental
+# `git add -A` from the wrong directory is all it takes.
+# =============================================================================
+
+# Crawl workspaces, whatever they are called. The first three are the
+# documented defaults; the rest catch the names people actually use.
+bfs_workspace/
+review/
+workspace/
+corpus/
+survey/
+survey_llm/
+*_workspace/
+*_review/
+
+# Pipeline outputs, in case a workspace is created outside the patterns above.
+paper_list.csv
+paper_list.raw.csv
+paper_list.md
+references.bib
+candidates.csv
+borderline*.csv
+arxiv_metadata*.json
+external_refs.json
+phantom_ids.json
+citation_keys.json
+*_report.json
+normalization_report.json
+
+# Cached paper sources and databases.
+papers/
+data/
+logs/
+*.db
+*.db-journal
+*.sqlite
+*.sqlite3
+queue.jsonl
+
+# Live configs. Only the *.example.yaml files are tracked: a populated
+# seeds.yaml or keywords.yaml publishes your research direction. Commit your
+# own with `git add -f` if you decide you want them public.
+configs/*.yaml
+!configs/*.example.yaml
+
+# Local notes and drafts that tend to accumulate next to a review.
+notes/
+drafts/
+scratch/
+TODO.md
+NOTES.md
+*.draft.md
+*_draft.*
+
+# Manuscripts and papers. Keep the tool separate from the work it supports.
+*.pdf
+*.tex
+*.bbl
+*.blg
+*.aux
+*.out
+*.synctex.gz
+*.fdb_latexmk
+*.fls
+
+# Credentials. Nothing here reads them today; this is a guard for forks that add
+# API keys for OpenAlex, Semantic Scholar, or an LLM labelling pass.
+.env
+.env.*
+*.pem
+*.key
+secrets.*
+credentials.*
+token.txt
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+*.egg-info/
+.eggs/
+build/
+dist/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+.tox/
+
+# Editors, agents, and OS cruft
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+*~
+.claude/
+.cursor/
+.aider*

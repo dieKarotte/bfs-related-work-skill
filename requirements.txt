@@ -1,0 +1,5 @@
+# The crawler and pipeline are standard library only.
+# These are optional quality-of-life extras.
+
+tqdm>=4.65      # progress bars during long crawls
+PyYAML>=6.0     # richer YAML than the built-in subset parser

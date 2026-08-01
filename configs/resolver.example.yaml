@@ -1,0 +1,62 @@
+# How a citation becomes an arXiv id.
+#
+# The resolver is where a mistake is most expensive. One wrong match does not
+# just add one wrong paper: that paper's references are then crawled as if they
+# were relevant, so the error propagates down every level beneath it. A crawl
+# cannot recover from that without a --rebuild.
+#
+# Everything here is therefore tuned toward "record it, but do not act on it"
+# whenever the evidence is weak.
+
+# --- Title matching ----------------------------------------------------------
+# Similarity is computed on normalized titles: lowercased, LaTeX stripped,
+# punctuation collapsed. The thresholds are stricter than they look.
+
+# At or above this, accept the match and allow the paper to be expanded.
+title_similarity_accept: 0.90
+
+# Between review and accept: record the candidate so you can inspect it in
+# data/resolution_attempts.csv, but never expand it.
+title_similarity_review: 0.70
+
+# Candidates to consider per title search before giving up.
+max_arxiv_candidates: 5
+
+# --- Rate limits and timeouts ------------------------------------------------
+# arXiv asks automated clients for at least 3 seconds between requests. Please
+# do not lower this. The crawl is resumable, so a slow run costs wall-clock
+# time and nothing else.
+arxiv_request_interval_seconds: 3.0
+arxiv_timeout_seconds: 12.0
+network_timeout_seconds: 12.0
+
+# --- Resolution sources, strongest evidence first ----------------------------
+
+# Re-check ids read straight out of a BibTeX eprint field. Off by default: it
+# doubles API traffic for a case that is nearly always right, and stage 3
+# (refresh_metadata.py) verifies every surviving id regardless.
+verify_direct_arxiv_id: false
+
+# Resolve through DOI. Off by default, because most arXiv-hosted work is found
+# by id or title, and DOI lookup mainly returns publisher records whose full
+# text the crawler cannot read anyway.
+enable_doi_lookup: false
+
+# Search arXiv by title when no id is present. This is the main fallback.
+enable_arxiv_title_search: true
+
+# External metadata services, tried only after arXiv fails. Disable both at the
+# command line with --no-openalex --no-semantic-scholar for a faster run.
+enable_openalex_fallback: true
+enable_semantic_scholar_fallback: true
+
+# --- Guard rails -------------------------------------------------------------
+# Keep both false unless you are debugging a specific resolution.
+
+# Allow matches on short or generic titles such as "Introduction" or "Deep
+# Learning". Those match almost anything and are a frequent source of wrong ids.
+accept_generic_title: false
+
+# Expand papers whose match only reached the review threshold. Turning this on
+# is exactly how one bad match becomes a polluted subtree.
+ambiguous_matches_expand: false

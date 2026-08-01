@@ -1,0 +1,39 @@
+# Seed papers: where the breadth-first crawl starts.
+#
+# Replace these with the foundational papers of YOUR area. The example uses
+# parameter-efficient fine-tuning because it is a well-defined, public area
+# with a clear citation backbone.
+#
+# Choosing seeds well matters more than any other setting:
+#
+#   * 5-30 seeds is the useful range. Fewer and the crawl inherits one
+#     lineage's blind spots; many more and you are curating by hand anyway.
+#   * Cover the area's *distinct* threads, not its most-cited papers. Two
+#     surveys of the same subfield add little; one survey plus one contrarian
+#     workshop paper adds a lot.
+#   * Include at least one recent paper. Citation graphs only point backward,
+#     so the newest seed sets the frontier the crawl can reach.
+#   * Include your own new work if you have it. Its reference list is the most
+#     precise statement of what you consider related.
+#
+# arxiv_id is authoritative; title and alias are for logs and debugging.
+
+seeds:
+  - alias: Adapters
+    title: Parameter-Efficient Transfer Learning for NLP
+    arxiv_id: "1902.00751"
+  - alias: PrefixTuning
+    title: "Prefix-Tuning: Optimizing Continuous Prompts for Generation"
+    arxiv_id: "2101.00190"
+  - alias: LoRA
+    title: "LoRA: Low-Rank Adaptation of Large Language Models"
+    arxiv_id: "2106.09685"
+  - alias: PTuningV2
+    title: "P-Tuning v2: Prompt Tuning Can Be Comparable to Fine-tuning Universally Across Scales and Tasks"
+    arxiv_id: "2110.07602"
+  - alias: PEFTSurvey
+    title: "Scaling Down to Scale Up: A Guide to Parameter-Efficient Fine-Tuning"
+    arxiv_id: "2303.15647"
+  - alias: QLoRA
+    title: "QLoRA: Efficient Finetuning of Quantized LLMs"
+    arxiv_id: "2305.14314"

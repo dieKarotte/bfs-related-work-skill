@@ -1,0 +1,16 @@
+# Manual overrides for citations the resolver cannot place.
+#
+# The resolver is deliberately conservative: an ambiguous title match is
+# recorded but never expanded, because one wrong match pollutes every level
+# below it. That conservatism leaves a tail of unresolved citations, and this
+# file is where you resolve them by hand.
+#
+# Find candidates in data/skipped_refs.csv after a crawl, then map the citation
+# title to an arXiv id. Matching is on the normalized title, so minor
+# punctuation and case differences are fine.
+
+resolutions: []
+#  - title: Attention Is All You Need
+#    arxiv_id: "1706.03762"
+#  - title: Some Paper The Resolver Could Not Place
+#    arxiv_id: "2401.12345"

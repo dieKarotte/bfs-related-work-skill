@@ -1,0 +1,89 @@
+# Scope rules for pipeline/curate.py.
+#
+# These turn the over-inclusive crawl into a curated list, and every decision
+# they make is written into the output with a reason attached. That is the
+# point: a reader can then tell "excluded because X" apart from "never seen".
+#
+# curate.py works in two modes.
+#
+#   Without labels (default). Each paper's tier and area both come from the
+#   crawler's own relevance category: core / strong / supporting / weak /
+#   uncertain / off_topic. The values below are set up for this, so the
+#   pipeline runs end to end with no extra step.
+#
+#   With labels. If you write data/paper_labels.json mapping arXiv ids to
+#   {tier, primary_area, relation, summary} -- typically from an LLM pass over
+#   the cached sources -- those values win. That is where a finer taxonomy
+#   belongs, because by then the whole corpus is visible. Add your own area
+#   names to include_areas and section_map when you do.
+
+# Included when the tier is core.
+include_areas:
+  - core
+  - strong
+  # Add your own labelled areas here, e.g.:
+  # - method_core
+  # - benchmark_evaluation
+
+# Out of scope regardless of tier. Be explicit here rather than relying on a
+# low score: an explicit exclusion is auditable, a low score is not.
+exclude_areas:
+  - off_topic
+
+# Cannot be decided by rule; routed to data/borderline.csv for adjudication.
+borderline_areas:
+  - weak
+  - uncertain
+
+# "core" work is included on topic alone. "adjacent" work must earn inclusion
+# through a strong relation, so background does not swamp the list.
+core_tiers:
+  - core
+  - strong
+adjacent_tiers:
+  - supporting
+
+# Relations that justify including an adjacent paper. Only meaningful in
+# labelled mode; without labels no adjacent paper auto-includes, which is the
+# conservative default.
+strong_relations:
+  - central_method
+  - benchmark_or_eval
+  - direct_comparison
+
+# Papers scoring at least this much are held for adjudication rather than
+# dropped, even when their tier is unrecognized.
+min_relevance_score: 2.0
+
+# Section each area lands in. Sections are the skeleton of the eventual
+# related-work text, so name them the way you would name subsections.
+section_map:
+  - area: core
+    section: S1-core
+  - area: strong
+    section: S2-directly-related
+  - area: supporting
+    section: S3-background
+  # - area: benchmark_evaluation
+  #   section: S4-benchmarks
+
+sections:
+  - section: S1-core
+    title: Core Related Work
+  - section: S2-directly-related
+    title: Directly Related Work
+  - section: S3-background
+    title: Background and Supporting Work
+  - section: unassigned
+    title: Unassigned (needs manual placement)
+
+# Papers that must survive curation. If a rule change drops one of these, the
+# stage exits non-zero. Use it for the handful of works your argument depends
+# on, so a scope tweak cannot silently delete a load-bearing citation.
+protected_ids:
+  - "2106.09685"
+
+# Drop specific papers with a stated reason (duplicates, withdrawn versions).
+manual_exclude: []
+#  - id: "2401.00000"
+#    reason: duplicate_of_2312.99999
